@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cours : Tableaux à Double Entrée - CAP AEPE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .cours-section {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            color: white;
+        }
+
+        .cours-section h2 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .cours-section h3 {
+            font-size: 1.2em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            text-decoration: underline;
+        }
+
+        .cours-section p {
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .cours-section ul {
+            margin-left: 20px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        .cours-section li {
+            margin-bottom: 8px;
+            line-height: 1.8;
+        }
+
+        .cours-section strong {
+            font-weight: bold;
+        }
+
+        .example-table {
+            background: white;
+            color: #333;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+
+        .example-table table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        .example-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .example-table td {
+            padding: 12px;
+            text-align: center;
+            border: 2px solid #ddd;
+        }
+
+        .example-table .header-row {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+            font-weight: bold;
+        }
+
+        .example-table .highlight {
+            background: #fff3cd;
+            font-weight: bold;
+        }
+
+        .methode-box {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid white;
+        }
+
+        .methode-box h4 {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            text-decoration: underline;
+        }
+
+        .methode-box ol {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .methode-box li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .conseil-box {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 25px 0;
+            color: white;
+        }
+
+        .conseil-box h3 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .conseil-box ul {
+            margin-left: 20px;
+        }
+
+        .conseil-box li {
+            margin-bottom: 10px;
+            line-height: 1.8;
+        }
+
+        .types-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 25px 0;
+            color: white;
+        }
+
+        .types-box h3 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .types-box ul {
+            margin-left: 20px;
+        }
+
+        .types-box li {
+            margin-bottom: 10px;
+            line-height: 1.8;
+        }
+
+        footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-style: italic;
+        }
+
+        .btn-exercices {
+            margin-top: 20px;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-exercices:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-pdf {
+            margin-top: 20px;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(240, 147, 251, 0.4);
+            margin-right: 10px;
+        }
+
+        .btn-pdf:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(240, 147, 251, 0.6);
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .btn-exercices, .btn-pdf {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📋 Les Tableaux à Double Entrée</h1>
+            <p>CAP Accompagnant Éducatif Petite Enfance - Rappel de cours</p>
+        </header>
+
+        <div class="content">
+            <!-- DÉFINITION -->
+            <div class="cours-section">
+                <h2>💡 Qu'est-ce qu'un tableau à double entrée ?</h2>
+                <p>Un tableau à double entrée est un <strong>outil de lecture et d'organisation des données</strong> qui croise deux types d'informations :</p>
+                <ul>
+                    <li>📊 Les <strong>lignes</strong> (lecture horizontale ➡️)</li>
+                    <li>📊 Les <strong>colonnes</strong> (lecture verticale ⬇️)</li>
+                </ul>
+                
+                <p style="margin-top: 15px;">Pour trouver une information, on cherche <strong>le croisement entre une ligne et une colonne</strong>.</p>
+
+                <h3>Pourquoi c'est utile en petite enfance ?</h3>
+                <ul>
+                    <li>📅 Planning des activités</li>
+                    <li>👶 Suivi des présences et absences</li>
+                    <li>🍽️ Organisation des repas et régimes alimentaires</li>
+                    <li>💤 Planification des siestes</li>
+                    <li>📊 Comparaison de données (stocks, budgets, statistiques)</li>
+                    <li>📈 Analyse des besoins et ressources</li>
+                </ul>
+            </div>
+
+            <!-- EXEMPLE SIMPLE -->
+            <div class="cours-section">
+                <h2>📖 Exemple 1 : Planning de présence</h2>
+                <p>Voici un tableau simple qui croise les enfants et les jours de la semaine :</p>
+                
+                <div class="example-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Enfants / Jours</th>
+                                <th>Lundi</th>
+                                <th>Mardi</th>
+                                <th>Mercredi</th>
+                                <th>Jeudi</th>
+                                <th>Vendredi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="header-row">Léa</td>
+                                <td>✅</td>
+                                <td>✅</td>
+                                <td>❌</td>
+                                <td>✅</td>
+                                <td>✅</td>
+                            </tr>
+                            <tr>
+                                <td class="header-row">Tom</td>
+                                <td>✅</td>
+                                <td>❌</td>
+                                <td>❌</td>
+                                <td>✅</td>
+                                <td>✅</td>
+                            </tr>
+                            <tr>
+                                <td class="header-row">Zoé</td>
+                                <td>✅</td>
+                                <td>✅</td>
+                                <td>✅</td>
+                                <td>✅</td>
+                                <td>❌</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p><strong>Question :</strong> Tom est-il présent le mardi ?</p>
+                    <p><strong>Méthode :</strong></p>
+                    <ol>
+                        <li>Je cherche la ligne "<strong>Tom</strong>"</li>
+                        <li>Je cherche la colonne "<strong>Mardi</strong>"</li>
+                        <li>Je lis le croisement : <strong>❌</strong></li>
+                        <li><strong>Réponse :</strong> Non, Tom est absent le mardi.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- MÉTHODE DE LECTURE -->
+            <div class="cours-section">
+                <h2>🔍 Méthode de lecture d'un tableau</h2>
+                
+                <div class="methode-box">
+                    <h4>📌 Les 4 étapes à suivre :</h4>
+                    <ol>
+                        <li><strong>Lire le titre</strong> : comprendre le sujet du tableau</li>
+                        <li><strong>Repérer les en-têtes</strong> : identifier ce que représentent les lignes et les colonnes</li>
+                        <li><strong>Localiser l'information</strong> : trouver la ligne ET la colonne concernées</li>
+                        <li><strong>Lire le croisement</strong> : trouver la case où ligne et colonne se rencontrent</li>
+                    </ol>
+                </div>
+
+                <div class="methode-box">
+                    <h4>🧮 Pour faire des calculs à partir d'un tableau :</h4>
+                    <ol>
+                        <li><strong>Repère les données nécessaires</strong> dans le tableau</li>
+                        <li><strong>Identifie l'opération</strong> à effectuer (addition, soustraction, etc.)</li>
+                        <li><strong>Effectue le calcul</strong> avec les bonnes valeurs</li>
+                        <li><strong>Vérifie la cohérence</strong> de ta réponse</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- EXEMPLE AVEC CALCULS -->
+            <div class="cours-section">
+                <h2>🧮 Exemple 2 : Stock de matériel</h2>
+                <p>Tableau qui croise le type de matériel et les mois :</p>
+                
+                <div class="example-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Matériel / Mois</th>
+                                <th>Janvier</th>
+                                <th>Février</th>
+                                <th>Mars</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="header-row">Couches</td>
+                                <td>200</td>
+                                <td>180</td>
+                                <td>220</td>
+                            </tr>
+                            <tr>
+                                <td class="header-row">Lingettes</td>
+                                <td>150</td>
+                                <td>160</td>
+                                <td>140</td>
+                            </tr>
+                            <tr>
+                                <td class="header-row">Bavoirs</td>
+                                <td>50</td>
+                                <td>45</td>
+                                <td>55</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p><strong>Question :</strong> Combien de couches ont été utilisées en tout sur les 3 mois ?</p>
+                    <p><strong>Méthode :</strong></p>
+                    <ol>
+                        <li>Je repère la ligne "<strong>Couches</strong>"</li>
+                        <li>Je relève les valeurs pour chaque mois : 200, 180, 220</li>
+                        <li>Je fais une <strong>addition</strong> : 200 + 180 + 220 = <strong>600 couches</strong></li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- TYPES D'INFORMATIONS -->
+            <div class="types-box">
+                <h3>🎯 Types d'informations dans un tableau</h3>
+                <ul>
+                    <li><strong>Données brutes :</strong> chiffres, quantités, dates, présences/absences</li>
+                    <li><strong>Totaux :</strong> sommes en ligne ou en colonne</li>
+                    <li><strong>Moyennes :</strong> calcul de la valeur moyenne</li>
+                    <li><strong>Pourcentages :</strong> parts ou proportions</li>
+                    <li><strong>Comparaisons :</strong> différences entre plusieurs valeurs</li>
+                    <li><strong>Évolutions :</strong> variations dans le temps</li>
+                </ul>
+            </div>
+
+            <!-- EXEMPLE COMPLEXE -->
+            <div class="cours-section">
+                <h2>📊 Exemple 3 : Régimes alimentaires</h2>
+                <p>Tableau croisant enfants et types d'allergies/régimes :</p>
+                
+                <div class="example-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Enfant</th>
+                                <th>Allergie lait</th>
+                                <th>Allergie gluten</th>
+                                <th>Végétarien</th>
+                                <th>Sans porc</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="header-row">Léa</td>
+                                <td>❌</td>
+                                <td>✅</td>
+                                <td>❌</td>
+                                <td>❌</td>
+                            </tr>
+                            <tr>
+                                <td class="header-row">Tom</td>
+                                <td>✅</td>
+                                <td>❌</td>
+                                <td>❌</td>
+                                <td>❌</td>
+                            </tr>
+                            <tr>
+                                <td class="header-row">Zoé</td>
+                                <td>❌</td>
+                                <td>❌</td>
+                                <td>✅</td>
+                                <td>✅</td>
+                            </tr>
+                            <tr>
+                                <td class="header-row">Noah</td>
+                                <td>❌</td>
+                                <td>❌</td>
+                                <td>❌</td>
+                                <td>✅</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p><strong>Questions possibles :</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Combien d'enfants sont allergiques au gluten ? → 1 (Léa)</li>
+                        <li>Peut-on servir du jambon à Noah ? → Non (sans porc)</li>
+                        <li>Combien d'enfants ont au moins une restriction ? → 4 (tous)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ERREURS À ÉVITER -->
+            <div class="cours-section">
+                <h2>⚠️ Erreurs fréquentes à éviter</h2>
+                <ul>
+                    <li><strong>❌ Confondre ligne et colonne</strong> : bien suivre le sens de lecture (➡️ ou ⬇️)</li>
+                    <li><strong>❌ Lire la mauvaise case</strong> : vérifier le croisement exact</li>
+                    <li><strong>❌ Oublier l'unité</strong> : toujours préciser (enfants, euros, couches...)</li>
+                    <li><strong>❌ Ne pas lire les en-têtes</strong> : ils donnent le sens des données</li>
+                    <li><strong>❌ Calculer trop vite</strong> : repérer d'abord TOUTES les données nécessaires</li>
+                    <li><strong>❌ Additionner quand il faut soustraire</strong> : bien comprendre la question posée</li>
+                </ul>
+            </div>
+
+            <!-- CONSEILS PRATIQUES -->
+            <div class="conseil-box">
+                <h3>💡 Conseils pour réussir</h3>
+                <ul>
+                    <li><strong>Prends ton temps :</strong> lis bien le titre et les en-têtes avant de chercher l'information</li>
+                    <li><strong>Utilise ton doigt ou une règle :</strong> pour suivre visuellement ligne et colonne jusqu'au croisement</li>
+                    <li><strong>Surligne mentalement :</strong> repère visuellement la ligne ET la colonne concernées</li>
+                    <li><strong>Vérifie le sens :</strong> est-ce une ligne (➡️) ou une colonne (⬇️) ?</li>
+                    <li><strong>Pour les calculs :</strong> note les chiffres sur un brouillon avant de calculer</li>
+                    <li><strong>Relis la question :</strong> assure-toi de répondre exactement à ce qui est demandé</li>
+                    <li><strong>Contexte professionnel :</strong> demande-toi si ta réponse a du sens dans la situation réelle</li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            <p>💡 Maintenant que tu as revu le cours, entraîne-toi avec les exercices !</p>
+            <p>Bon courage ! 🌟</p>
+            <button onclick="window.print()" class="btn-pdf">📄 Télécharger en PDF</button>
+            <button onclick="window.location.href='https://luciole1990.github.io/tableaux_double_entree'" class="btn-exercices">Faire les exercices ✏️</button>
+        </footer>
+    </div>
+</body>
+</html>
